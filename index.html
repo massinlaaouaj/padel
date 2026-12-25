@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resultado del partido de pádel</title>
+<meta name="description" content="La tarjeta con el resultado de vuestro partido, lista para compartir.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b0b0d">
+<!-- Tarjeta del marcador de pádel. El resultado llega en la dirección: ?643657.92
+     (6-4, 3-6, 5-7 en 92 minutos). Todo se dibuja en el móvil: no se guarda ni se envía nada. -->
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:#0b0b0d;color:#fff;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:18px}
+#foto{display:block;border-radius:10px;max-width:100%;width:min(94vw,calc((100dvh - 190px)*.8),540px);aspect-ratio:4/5;background:#111}
+.b{display:flex;flex-direction:column;gap:10px;width:min(94vw,420px)}
+button,a.g{font-family:inherit;font-size:18px;font-weight:600;min-height:54px;border-radius:12px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#comp{background:#c8ff00;color:#0b0b0d}a.g{background:none;color:#fff;border:1px solid #55555c}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}p{margin:0;text-align:center;color:#b9b9c0;font-size:15px}[hidden]{display:none!important}
+</style></head><body>
+<img id="foto" alt="" hidden>
+<div class="b" id="bot" hidden><button id="comp">Compartir por WhatsApp</button><a class="g" id="guar" download="partido-padel.png">Guardar la imagen</a></div>
+<p id="msg" role="status"></p>
+<script>{
+const $=i=>document.getElementById(i);
+const G5={A:[".###.","#...#","#...#","#####","#...#","#...#","#...#"],"Á":["..##.",".###.","#...#","#...#","#####","#...#","#...#"],C:[".####","#....","#....","#....","#....","#....",".####"],D:["####.","#...#","#...#","#...#","#...#","#...#","####."],E:["#####","#....","#....","####.","#....","#....","#####"],G:[".###.","#...#","#....","#.###","#...#","#...#",".###."],H:["#...#","#...#","#...#","#####","#...#","#...#","#...#"],I:["###",".#.",".#.",".#.",".#.",".#.","###"],L:["#....","#....","#....","#....","#....","#....","#####"],M:["#...#","##.##","#.#.#","#.#.#","#...#","#...#","#...#"],N:["#...#","##..#","##..#","#.#.#","#..##","#..##","#...#"],O:[".###.","#...#","#...#","#...#","#...#","#...#",".###."],P:["####.","#...#","#...#","####.","#....","#....","#...."],Q:[".###.","#...#","#...#","#...#","#.#.#","#..#.",".##.#"],R:["####.","#...#","#...#","####.","#.#..","#..#.","#...#"],S:[".####","#....","#....",".###.","....#","....#","####."],T:["#####","..#..","..#..","..#..","..#..","..#..","..#.."],U:["#...#","#...#","#...#","#...#","#...#","#...#",".###."],
+0:[".###.","#...#","#...#","#...#","#...#","#...#",".###."],1:[".#.","##.",".#.",".#.",".#.",".#.","###"],2:[".###.","#...#","....#","..##.",".#...","#....","#####"],3:[".###.","#...#","....#","..##.","....#","#...#",".###."],4:["...#.","..##.",".#.#.","#..#.","#####","...#.","...#."],5:["#####","#....","####.","....#","....#","#...#",".###."],6:[".###.","#....","#....","####.","#...#","#...#",".###."],7:["#####","....#","...#.","...#.","..#..","..#..","..#.."],8:[".###.","#...#","#...#",".###.","#...#","#...#",".###."],9:[".###.","#...#","#...#",".####","....#","....#",".###."],
+"-":["...","...","...","###","...","...","..."]," ":["...","...","...","...","...","...","..."],"@":[".###.","#...#","#.###","#.#.#","#.###","#....",".###."],m:[".....",".....","##.#.","#.#.#","#.#.#","#.#.#","#.#.#"],a:["....","....",".##.","...#",".###","#..#",".###"],s:["....","....",".###","#...",".##.","...#","###."],i:["#",".","#","#","#","#","#"],n:["....","....","###.","#..#","#..#","#..#","#..#"],l:["#","#","#","#","#","#","#"]};
+const GR={"0": [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], "1": ["..#..", ".##..", "#.#..", "..#..", "..#..", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"], "2": [".###.", "#...#", "....#", "....#", "....#", "...#.", "..#..", ".#...", "#....", "#....", "#####"], "3": [".###.", "#...#", "....#", "....#", "....#", "..##.", "....#", "....#", "....#", "#...#", ".###."], "4": ["...#.", "..##.", "..##.", ".#.#.", ".#.#.", "#..#.", "#####", "...#.", "...#.", "...#.", "...#."], "5": ["#####", "#....", "#....", "#....", "####.", "....#", "....#", "....#", "....#", "#...#", ".###."], "6": [".###.", "#...#", "#....", "#....", "#....", "####.", "#...#", "#...#", "#...#", "#...#", ".###."], "7": ["#####", "....#", "....#", "....#", "...#.", "...#.", "..#..", "..#..", "..#..", "..#..", "..#.."], "8": [".###.", "#...#", "#...#", "#...#", "#...#", ".###.", "#...#", "#...#", "#...#", "#...#", ".###."], "9": [".###.", "#...#", "#...#", "#...#", "#...#", ".####", "....#", "....#", "....#", "#...#", ".###."]};
+const FON="#1b1b1e",AZ="#3f48cc",BOL="#c8ff00",ORO="#ffb000",MES="ENE FEB MAR ABR MAY JUN JUL AGO SEP OCT NOV DIC".split(" ");
+G5.F=["#####","#....","#....","####.","#....","#....","#...."];G5.B=["####.","#...#","#...#","####.","#...#","#...#","####."];G5.J=["..###","....#","....#","....#","#...#","#...#",".###."];G5.V=["#...#","#...#","#...#","#...#","#...#",".#.#.","..#.."];G5.Y=["#...#","#...#",".#.#.","..#..","..#..","..#..","..#.."];
+function lee(){const m=/^([0-9a-z]{4,10})(?:\.(\d{1,3}))?(?:&|$)/i.exec(location.search.slice(1));if(!m||m[1].length%2)return null;
+ const n=[...m[1]].map(c=>parseInt(c,36)),sets=[];for(let i=0;i<n.length;i+=2){if(n[i]===n[i+1])return null;sets.push([n[i],n[i+1]])}
+ const a=sets.filter(s=>s[0]>s[1]).length;if(a*2===sets.length)return null;return{sets,g:a*2>sets.length?1:2,min:+m[2]||0}}
+function dibuja({sets,g,min}){const W=120,H=150,q=9,m=Array.from({length:H},()=>Array(W).fill(FON));
+ const p=(x,y,c)=>{if(x>=0&&y>=0&&x<W&&y<H)m[y][x]=c},caja=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)p(x+i,y+j,c)};
+ const an=(s,e=1,f=G5)=>[...s].reduce((a,c)=>a+(f[c][0].length+1)*e,0)-e;
+ const tx=(s,x,y,c,e=1,f=G5)=>{for(const ch of s){f[ch].forEach((r,j)=>[...r].forEach((b,i)=>{if(b==="#")caja(x+i*e,y+j*e,e,e,c)}));x+=(f[ch][0].length+1)*e}};
+ const cen=(s,y,c,e=1)=>tx(s,Math.round((W-an(s,e))/2),y,c,e);
+ const d=new Date,fecha=d.getDate()+" "+MES[d.getMonth()]+" "+d.getFullYear(),h=Math.floor(min/60),du=!min?"":(h?h+"H ":"")+min%60+"M";
+ cen("PARTIDO DE PÁDEL",8,"#ffffff");if(du){tx(fecha,6,21,"#9a988f");tx(du,W-6-an(du),21,"#9a988f")}else cen(fecha,21,"#9a988f");
+ for(const f of[0,1]){const y=35+f*32;if(f)caja(4,y,112,32,AZ);
+  if(f===g-1){caja(4,y,112,1,ORO);caja(4,y+31,112,1,ORO);caja(4,y,1,32,ORO);caja(115,y,1,32,ORO)}
+  const paso=112/sets.length;sets.forEach((s,k)=>{const t=String(s[f]),e=sets.length>3||t.length>1&&sets.length>2?1:2,w=an(t,e,GR);tx(t,Math.round(4+paso*(k+.5)-w/2),y+(e>1?5:10),s[f]>s[1-f]?BOL:"#f4f4f4",e,GR)})}
+ cen("GANADOR",109,"#9a988f");const e="EQUIPO "+g,w=an(e,2),x=Math.round((W-w)/2);if(g===2)caja(x-4,120,w+8,20,AZ);tx(e,x,123,"#ffffff",2);
+ const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;const c=cv.getContext("2d");c.fillStyle="#0b0b0d";c.fillRect(0,0,1080,1350);m.forEach((r,y)=>r.forEach((k,x)=>{c.fillStyle=k;c.beginPath();c.arc(x*q+4.5,y*q+4.5,3.7,0,6.3);c.fill()}));return cv}
+const R=lee();
+if(!R)$("msg").textContent="Escanea el QR que sale en el marcador al acabar el partido y aquí verás vuestra tarjeta.";
+else dibuja(R).toBlob(b=>{const u=URL.createObjectURL(b),f=new File([b],"partido-padel.png",{type:"image/png"}),im=$("foto");
+ im.src=u;im.hidden=false;im.alt="Partido de pádel: "+R.sets.map(s=>s.join("-")).join(", ")+". Gana el equipo "+R.g+".";$("guar").href=u;$("bot").hidden=false;
+ let puede=false;try{puede=!!navigator.canShare&&navigator.canShare({files:[f]})}catch{}
+ if(!puede){$("comp").hidden=true;$("msg").textContent="Guarda la imagen y envíala por WhatsApp."}
+ $("comp").onclick=async()=>{try{await navigator.share({files:[f]})}catch(e){if(e.name!=="AbortError")$("msg").textContent="No se ha podido compartir. Guarda la imagen y envíala por WhatsApp."}}},"image/png");
+}</script></body></html>
